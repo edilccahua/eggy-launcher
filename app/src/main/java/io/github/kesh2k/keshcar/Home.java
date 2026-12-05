@@ -989,6 +989,18 @@ public class Home extends Activity {
     closeHistory();
   }
 
+  private boolean hasAnyOverlay() {
+    return drawerOverlay != null || settingsOverlay != null || historyOverlay != null;
+  }
+
+  private void attachOverlay(View overlay, boolean hadOtherOverlay) {
+    contentArea.addView(overlay, new FrameLayout.LayoutParams(-1, -1));
+    if (!hadOtherOverlay) {
+      overlay.setAlpha(0f);
+      overlay.animate().alpha(1f).setDuration(130).start();
+    }
+  }
+
   private void onRailItemClick(int item) {
     if (item == ITEM_HOME) {
       closeAllOverlays();
@@ -996,14 +1008,16 @@ public class Home extends Activity {
     }
     if (item == ITEM_APPS) {
       if (drawerOverlay != null) { closeAllOverlays(); return; }
-      closeAllOverlays();
       openDrawer(-1);
+      closeSettings();
+      closeHistory();
       return;
     }
     if (item == ITEM_SETTINGS) {
       if (settingsOverlay != null) { closeAllOverlays(); return; }
-      closeAllOverlays();
       openSettings();
+      closeDrawer();
+      closeHistory();
       return;
     }
     if (item == ITEM_NAVI) {
@@ -1020,8 +1034,9 @@ public class Home extends Activity {
       if (SLOT_FM.equals(mode)) { openFmRadioApp(); return; }
       if (SLOT_TRIPS.equals(mode)) {
         if (historyOverlay != null) { closeAllOverlays(); return; }
-        closeAllOverlays();
         openHistory();
+        closeDrawer();
+        closeSettings();
         return;
       }
       closeAllOverlays();
@@ -2320,6 +2335,7 @@ public class Home extends Activity {
 
   private void openDrawer(final int assignSlot) {
     if (drawerOverlay != null) return;
+    final boolean hadOverlay = hasAnyOverlay();
     final PackageManager pm = getPackageManager();
     List<AppItem> list = cachedApps;
     if (list == null) {
@@ -2614,9 +2630,7 @@ public class Home extends Activity {
     refreshDots[0].run();
     loadPageIconsAsync.accept(0);
 
-    drawerOverlay.setAlpha(0f);
-    contentArea.addView(drawerOverlay, new FrameLayout.LayoutParams(-1, -1));
-    drawerOverlay.animate().alpha(1f).setDuration(130).start();
+    attachOverlay(drawerOverlay, hadOverlay);
     updateStageActive();
     updateRailSelection();
   }
@@ -2633,6 +2647,7 @@ public class Home extends Activity {
 
   private void openSettings() {
     if (settingsOverlay != null) return;
+    final boolean hadOverlay = hasAnyOverlay();
     settingsOverlay = new FrameLayout(this);
     settingsOverlay.setBackground(pal.rootBackground());
     settingsOverlay.setClickable(true);
@@ -2670,9 +2685,7 @@ public class Home extends Activity {
 
     refreshSettingsInPlace();
 
-    settingsOverlay.setAlpha(0f);
-    contentArea.addView(settingsOverlay, new FrameLayout.LayoutParams(-1, -1));
-    settingsOverlay.animate().alpha(1f).setDuration(130).start();
+    attachOverlay(settingsOverlay, hadOverlay);
     updateStageActive();
     updateRailSelection();
   }
@@ -3136,6 +3149,7 @@ public class Home extends Activity {
 
   private void openHistory() {
     if (historyOverlay != null) return;
+    final boolean hadOverlay = hasAnyOverlay();
     trips.load();
     historyOverlay = new FrameLayout(this);
     historyOverlay.setBackground(pal.rootBackground());
@@ -3175,9 +3189,7 @@ public class Home extends Activity {
 
     refreshHistoryInPlace();
 
-    historyOverlay.setAlpha(0f);
-    contentArea.addView(historyOverlay, new FrameLayout.LayoutParams(-1, -1));
-    historyOverlay.animate().alpha(1f).setDuration(130).start();
+    attachOverlay(historyOverlay, hadOverlay);
     updateStageActive();
     updateRailSelection();
   }
