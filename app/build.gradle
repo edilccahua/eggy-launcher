@@ -9,8 +9,8 @@ android {
     applicationId 'io.github.edilccahua.eggylauncher'
     minSdk 24
     targetSdk 30
-    versionCode 11
-    versionName '2.0.1-eggy'
+    versionCode 12
+    versionName '2.0.2-eggy'
   }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
   if (ks) {

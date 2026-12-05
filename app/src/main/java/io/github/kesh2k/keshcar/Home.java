@@ -115,7 +115,7 @@ public class Home extends Activity {
   static final int THEME_LIGHT = 2; // Day: Deep Midnight Blue
 
   static final String[][][] DOCK_DEFAULTS = {
-      {{"app.organicmaps", null}, {"com.google.android.apps.maps", null}, {"com.waze", null}},
+      {{"app.organicmaps.web", null}, {"app.organicmaps", null}, {"com.google.android.apps.maps", null}, {"com.waze", null}},
       {{"com.autochips.bluetooth", null}, {"com.jancar.bluetooth", null}, {"com.syu.bt", null}, {"com.android.dialer", null}},
       {}, // Slot 2 (Center): All Apps
       {{"com.android.fmradio", null}, {"com.acloud.stub.extradio", null}, {"com.jancar.radio", null}, {"com.syu.radio", null}},
@@ -136,7 +136,7 @@ public class Home extends Activity {
   static final String[] DEFAULT_CUSTOM_SLOTS = {SLOT_BT, SLOT_FM, SLOT_TRIPS};
   static final int ASSIGN_CUSTOM_SLOT_BASE = 10;
   static final String[] NAV_PACKAGES = {
-      "com.google.android.apps.maps", "com.waze", "app.organicmaps",
+      "app.organicmaps.web", "app.organicmaps", "com.google.android.apps.maps", "com.waze",
       "net.osmand", "net.osmand.plus", "com.sygic.aura",
       "com.here.app.maps", "com.generalmagic.magicearth", "com.tomtom.gplay.navapp"
   };
@@ -2334,7 +2334,7 @@ public class Home extends Activity {
         if ("org.smarttube.stable".equals(pkg) || "com.liskovsoft.smarttubetv.beta".equals(pkg)) return "YouTube";
         if ("dev.anilbeesetti.nextplayer".equals(pkg)) return "Videos";
         if ("com.dd3boh.outertune".equals(pkg)) return "Música";
-        if ("app.organicmaps".equals(pkg)) return "Mapas";
+        if ("app.organicmaps".equals(pkg) || "app.organicmaps.web".equals(pkg)) return "Mapas";
       }
     }
     return rawLabel;
