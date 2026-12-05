@@ -4,6 +4,9 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.service.notification.NotificationListenerService;
@@ -23,6 +26,17 @@ public class MediaListener extends NotificationListenerService {
     @Override public void onReceive(Context c, Intent i) { home(200); home(2000); }
   };
 
+  /** Returns true only when this launcher is the active default HOME app. */
+  private boolean isDefaultLauncher() {
+    try {
+      Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+      ResolveInfo ri = getPackageManager().resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY);
+      return ri != null && ri.activityInfo != null && getPackageName().equals(ri.activityInfo.packageName);
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
   /** Puts Kesh Car on top (through the HOME intent, which is us when we are the default launcher). */
   private void home(long delay) {
     ui.postDelayed(() -> {
@@ -33,12 +47,20 @@ public class MediaListener extends NotificationListenerService {
 
   @Override public void onCreate() {
     super.onCreate();
-    registerReceiver(powerOn, new IntentFilter("autochips.intent.action.QB_POWERON"));
-    // re-bound right after the stock force-stop on power-off: come back to the front right away
-    home(500);
+    IntentFilter filter = new IntentFilter("autochips.intent.action.QB_POWERON");
+    if (Build.VERSION.SDK_INT >= 33) {
+      registerReceiver(powerOn, filter, Context.RECEIVER_EXPORTED);
+    } else {
+      registerReceiver(powerOn, filter);
+    }
+    // Re-bound right after the stock force-stop on power-off: only bring to front when we are default HOME.
+    if (isDefaultLauncher()) {
+      home(500);
+    }
   }
 
   @Override public void onDestroy() {
+    ui.removeCallbacksAndMessages(null);
     try { unregisterReceiver(powerOn); } catch (Exception ignored) {}
     super.onDestroy();
   }

@@ -1,2 +1,0 @@
-- O mapa ocupa mais da tela: o painel de música se ajusta ao tamanho da tela
-- Configurações: tamanho do painel de música (Automático, Médio, Pequeno, Oculto)

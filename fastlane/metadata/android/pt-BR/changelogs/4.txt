@@ -1,1 +1,0 @@
-- Música Bluetooth: o card mostra áudio Bluetooth e os botões controlam o celular (tocar/pausar, anterior, próxima)

@@ -1,2 +1,0 @@
-- The map takes more of the screen: the music panel adapts to the screen size
-- Settings: music panel size (Auto, Medium, Small, Hidden)

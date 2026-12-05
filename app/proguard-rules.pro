@@ -1,2 +1,3 @@
--dontwarn org.osmdroid.**
--keep class org.osmdroid.** { *; }
+-keepattributes SourceFile,LineNumberTable
+-keep class io.github.kesh2k.keshcar.Home { *; }
+-keep class io.github.kesh2k.keshcar.MediaListener { *; }

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Eggy Launcher</string>
+
+  <!-- Vehículo por defecto -->
+  <string name="car_default_name">Toyota Yaris 2008</string>
+
+  <!-- Telemetría y Viajes -->
+  <string name="trip_dist">DISTANCIA</string>
+  <string name="trip_time">TIEMPO</string>
+  <string name="trip_avg">PROMEDIO</string>
+  <string name="trip_max">MÁXIMA</string>
+  <string name="stage_max_label">VEL. MÁX</string>
+  <string name="stage_dist_label">RECORRIDO</string>
+  <string name="stage_trip_btn">VIAJES ›</string>
+  <string name="trip_history_title">VIAJES</string>
+  <string name="trip_history_empty">Sin viajes guardados</string>
+  <string name="trip_clear_all">Limpiar historial</string>
+  <string name="trip_saved_toast">Viaje guardado</string>
+  <string name="trip_too_short_toast">Mueve el vehículo o graba unos segundos para guardar</string>
+  <string name="trip_recording">GRABANDO</string>
+  <string name="trip_paused">PAUSADO</string>
+  <string name="trip_start_rec">Grabar viaje nuevo</string>
+  <string name="trip_stop_rec">Pausar</string>
+  <string name="trip_resume_rec">Reanudar</string>
+  <string name="trip_discard">Descartar</string>
+  <string name="trip_save_short">Guardar</string>
+  <string name="trip_rename_title">Nombre del viaje</string>
+  <string name="trip_rename_hint">Ej. Casa - Centro</string>
+  <string name="trip_gps_waiting">Esperando ubicación GPS…</string>
+  <string name="trip_row_meta">%1$s · Prom %2$s · Máx %3$s</string>
+
+  <!-- Estado y Clima -->
+  <string name="gps_locked">GPS · %d sat</string>
+  <string name="gps_searching">GPS…</string>
+  <string name="bt_label">Bluetooth</string>
+  <string name="fm_not_installed">Radio FM lista para la autorradio (mantén pulsado para elegir otra app)</string>
+
+  <!-- Tarjeta de Música -->
+  <string name="media_music">MÚSICA</string>
+  <string name="media_local_badge">MÚSICA LOCAL</string>
+  <string name="media_unknown_artist">Archivo local</string>
+  <string name="media_nothing">Sin reproducción</string>
+  <string name="media_tap_open">Toca para abrir reproductor</string>
+  <string name="media_bluetooth">Audio Bluetooth</string>
+  <string name="media_bluetooth_hint">Usa los controles para tu celular</string>
+  <string name="media_need_access">Activar controles de música</string>
+  <string name="media_tap_allow">Toca para dar acceso a notificaciones</string>
+
+  <!-- Cajón de Apps -->
+  <string name="choose_shortcut_app">Elegir app para el acceso</string>
+  <string name="remove_shortcut">Restablecer</string>
+  <string name="close">Cerrar</string>
+
+  <!-- Ajustes -->
+  <string name="settings_title">AJUSTES</string>
+  <string name="sec_system">SISTEMA</string>
+  <string name="sec_appearance">APARIENCIA</string>
+  <string name="sec_permissions">PERMISOS</string>
+  <string name="set_theme_mode">Fondo (Noche / Día)</string>
+  <string name="theme_auto">Auto (Azul / Negro)</string>
+  <string name="theme_dark">Noche (Negro OLED)</string>
+  <string name="theme_light">Día (Azul Oscuro)</string>
+  <string name="set_speed_limit">Límite del velocímetro</string>
+  <string name="sec_vehicle">VEHÍCULO</string>
+  <string name="sec_dock">BARRA LATERAL</string>
+  <string name="sec_indicators">INDICADORES Y WIDGETS</string>
+  <string name="sec_testing">PRUEBAS Y VISTA PREVIA</string>
+
+  <string name="set_default_launcher">Establecer como Launcher predeterminado</string>
+  <string name="set_default_launcher_sub">Abrir ajustes de pantalla de inicio de Android</string>
+  <string name="set_android_settings">Ajustes del sistema Android</string>
+  <string name="set_android_settings_sub">Abrir configuración completa del equipo</string>
+
+  <string name="set_notif_access">Acceso a notificaciones</string>
+  <string name="set_notif_granted">Activo — controles de música habilitados</string>
+  <string name="set_notif_needed">Toca para activar el widget de música</string>
+  <string name="set_loc_perm">Permiso de ubicación GPS</string>
+  <string name="set_loc_granted">Activo — velocidad y recorridos habilitados</string>
+  <string name="set_loc_needed">Toca para permitir GPS y telemetría</string>
+  <string name="set_overlay_perm">Mostrar sobre otras apps</string>
+  <string name="set_overlay_granted">Activo — puede volver al frente tras encendido</string>
+  <string name="set_overlay_needed">Toca para permitir volver al frente automáticamente</string>
+  <string name="set_audio_perm">Acceso a música local</string>
+  <string name="set_audio_granted">Activo — carátula local de respaldo lista</string>
+  <string name="set_audio_needed">Toca para mostrar carátula local si no hay app activa</string>
+
+  <string name="set_lang_label">Idioma de la interfaz</string>
+  <string name="lang_auto">Automático del sistema</string>
+  <string name="lang_es">Español</string>
+  <string name="lang_en">English</string>
+
+  <string name="set_vehicle_info">Nombre y detalles del vehículo</string>
+  <string name="set_vehicle_odo">Odómetro total (Recorrido)</string>
+  <string name="odo_edit_title">Odómetro total del vehículo</string>
+  <string name="odo_edit_hint">Kilometraje actual (%1$s)</string>
+  <string name="odo_invalid">Ingresa un valor válido (≥ 0)</string>
+  <string name="set_vehicle_max_speed">Velocidad máxima registrada</string>
+  <string name="max_speed_dialog_msg">Récord actual del vehículo: %1$s\n\n¿Deseas reiniciar este registro a 0.0?</string>
+  <string name="reset_to_zero">Reiniciar a 0.0</string>
+  <string name="trip_clear_confirm_title">Limpiar historial</string>
+  <string name="trip_clear_confirm_msg">¿Eliminar todos los viajes guardados? Esta acción no se puede deshacer.</string>
+  <string name="delete_all">Eliminar todo</string>
+  <string name="set_vehicle_photo">Imagen del vehículo</string>
+  <string name="set_vehicle_photo_sub">Usando render Yaris 2008 (toca para elegir foto propia)</string>
+  <string name="set_vehicle_photo_custom">Foto personalizada activa (toca para cambiar o restablecer)</string>
+  <string name="car_edit_title">Datos del vehículo</string>
+  <string name="car_name_hint">Nombre del vehículo</string>
+  <string name="car_choose_photo">Elegir foto</string>
+  <string name="car_reset_photo">Usar Yaris 2008</string>
+  <string name="save">Guardar</string>
+  <string name="cancel">Cancelar</string>
+
+  <string name="dock_reset_all">Restablecer barra lateral</string>
+  <string name="dock_reset_sub">5 botones: Ubicación, BT, Inicio, Apps, Ajustes</string>
+  <string name="set_rail_count">Cantidad de botones</string>
+  <string name="rail_nav_title">App de Ubicación / Navegación</string>
+  <string name="rail_nav_auto">Automático (%1$s)</string>
+  <string name="rail_nav_auto_none">Automático (sin app de mapas)</string>
+  <string name="rail_nav_pick_title">Elegir app de navegación</string>
+  <string name="rail_nav_pick_auto">Automático (detectar mapa)</string>
+  <string name="rail_slot_a">Botón 2 (Personalizable)</string>
+  <string name="rail_slot_b">Botón 5 (Personalizable)</string>
+  <string name="rail_slot_c">Botón 6 (Personalizable)</string>
+  <string name="rail_slot_pick_title">Elegir función del botón</string>
+  <string name="rail_opt_bt">Bluetooth</string>
+  <string name="rail_opt_fm">Radio FM</string>
+  <string name="rail_opt_trips">Viajes (Historial)</string>
+  <string name="rail_opt_other_app">Otra app del sistema…</string>
+  <string name="rail_opt_other_app_fmt">%1$s (Otra app)</string>
+  <string name="dock_not_set">Sin asignar (toca para elegir)</string>
+
+  <string name="set_show_conn">Iconos compactos de Wi-Fi y Bluetooth</string>
+  <string name="set_show_conn_sub">Indicadores discretos en la barra superior</string>
+  <string name="set_show_weather">Mostrar clima (solo con internet)</string>
+  <string name="set_show_weather_sub">Opcional — permanece oculto sin conexión</string>
+  <string name="set_show_fm">Mostrar tarjeta de Radio FM</string>
+  <string name="set_show_fm_sub">Ocultarla da toda la altura al reproductor de música</string>
+  <string name="set_units">Unidades de velocidad y distancia</string>
+  <string name="units_metric">km/h · km</string>
+  <string name="units_imperial">mph · mi</string>
+
+  <string name="set_demo_speed">Modo prueba de velocidad</string>
+  <string name="set_demo_speed_sub">Al activarlo, tocar el auto en Home simula 0 / 45 / 90 / 130</string>
+</resources>
