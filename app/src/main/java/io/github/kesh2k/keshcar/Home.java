@@ -17,6 +17,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
+import android.database.ContentObserver;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -244,7 +245,8 @@ public class Home extends Activity {
 
   static final class AppItem {
     final ResolveInfo info;
-    final String label, pkg, cls;
+    String label;
+    final String pkg, cls;
     volatile Drawable icon;
     AppItem(ResolveInfo info, String label, String pkg, String cls) {
       this.info = info;
@@ -475,6 +477,8 @@ public class Home extends Activity {
   private boolean resolveNight() {
     if (themeMode == THEME_DARK) return true;
     if (themeMode == THEME_LIGHT) return false;
+    int headlamp = Settings.System.getInt(getContentResolver(), "Headlamp", -1);
+    if (headlamp >= 0) return headlamp == 1;
     int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
     return hour < 6 || hour >= 18;
   }
@@ -569,6 +573,11 @@ public class Home extends Activity {
       rebuildRailSlots();
     }
   };
+  private final ContentObserver headlampObserver = new ContentObserver(ui) {
+    @Override public void onChange(boolean selfChange) {
+      if (themeMode == THEME_AUTO) applyResolvedTheme();
+    }
+  };
 
   @SuppressWarnings("UnspecifiedRegisterReceiverFlag")
   private void registerReceiverCompat(BroadcastReceiver r, IntentFilter f, boolean exported) {
@@ -603,6 +612,13 @@ public class Home extends Activity {
     pf.addAction(Intent.ACTION_PACKAGE_REMOVED);
     pf.addDataScheme("package");
     registerReceiverCompat(pkgReceiver, pf, true);
+
+    try {
+      Uri headlampUri = Settings.System.getUriFor("Headlamp");
+      if (headlampUri != null) {
+        getContentResolver().registerContentObserver(headlampUri, false, headlampObserver);
+      }
+    } catch (Exception ignored) {}
   }
 
   private void unregisterReceivers() {
@@ -611,6 +627,7 @@ public class Home extends Activity {
     try { unregisterReceiver(tickReceiver); } catch (Exception ignored) {}
     try { unregisterReceiver(connReceiver); } catch (Exception ignored) {}
     try { unregisterReceiver(pkgReceiver); } catch (Exception ignored) {}
+    try { getContentResolver().unregisterContentObserver(headlampObserver); } catch (Exception ignored) {}
   }
 
   // ---------- Root Layout ----------
@@ -2307,6 +2324,22 @@ public class Home extends Activity {
 
   // ---------- App Drawer (Horizontal Paginated 4x3 Pages + Lazy Per-Page Icons + Bottom Dots + X Button) ----------
 
+  private String displayAppLabel(String pkg, String rawLabel) {
+    if (pkg != null) {
+      String custom = sp.getString("app_alias_" + pkg, null);
+      if (custom != null && !custom.trim().isEmpty()) return custom.trim();
+      if ("es".equals(Locale.getDefault().getLanguage())) {
+        if ("me.zhanghai.android.files".equals(pkg)) return "Archivos";
+        if ("org.fossify.gallery".equals(pkg)) return "Fotos";
+        if ("org.smarttube.stable".equals(pkg) || "com.liskovsoft.smarttubetv.beta".equals(pkg)) return "YouTube";
+        if ("dev.anilbeesetti.nextplayer".equals(pkg)) return "Videos";
+        if ("com.dd3boh.outertune".equals(pkg)) return "Música";
+        if ("app.organicmaps".equals(pkg)) return "Mapas";
+      }
+    }
+    return rawLabel;
+  }
+
   private List<AppItem> loadAppMetadataSync() {
     PackageManager pm = getPackageManager();
     List<ResolveInfo> raw = pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
@@ -2314,7 +2347,8 @@ public class Home extends Activity {
     List<AppItem> list = new ArrayList<>(raw.size());
     for (ResolveInfo r : raw) {
       if (r.activityInfo == null || self.equals(r.activityInfo.packageName)) continue;
-      list.add(new AppItem(r, String.valueOf(r.loadLabel(pm)), r.activityInfo.packageName, r.activityInfo.name));
+      String pkg = r.activityInfo.packageName;
+      list.add(new AppItem(r, displayAppLabel(pkg, String.valueOf(r.loadLabel(pm))), pkg, r.activityInfo.name));
     }
     Collections.sort(list, (a, b) -> a.label.compareToIgnoreCase(b.label));
     return list;
@@ -2557,6 +2591,12 @@ public class Home extends Activity {
               startSafe(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
                   .setClassName(item.pkg, item.cls));
             });
+            if (assignSlot < 0) {
+              tile.setOnLongClickListener(v -> {
+                showRenameAppDialog(item, lbl);
+                return true;
+              });
+            }
             row.addView(tile, new LinearLayout.LayoutParams(0, -1, 1));
           } else {
             row.addView(new View(this), new LinearLayout.LayoutParams(0, -1, 1));
@@ -3623,11 +3663,53 @@ public class Home extends Activity {
     } catch (Exception e) { return null; }
   }
 
+  private void showRenameAppDialog(final AppItem item, final TextView lbl) {
+    LinearLayout form = new LinearLayout(this);
+    form.setOrientation(LinearLayout.VERTICAL);
+    form.setPadding(dp(24), dp(12), dp(24), 0);
+
+    final EditText input = new EditText(this);
+    input.setHint(R.string.app_rename_hint);
+    input.setText(item.label);
+    input.setSingleLine(true);
+    input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+    input.setSelection(input.getText().length());
+    form.addView(input);
+
+    AlertDialog.Builder b = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        .setTitle(R.string.app_rename_title)
+        .setView(form)
+        .setPositiveButton(R.string.save, (d, w) -> {
+          String next = input.getText().toString().trim();
+          if (!next.isEmpty()) {
+            sp.edit().putString("app_alias_" + item.pkg, next).apply();
+            item.label = next;
+            lbl.setText(next);
+            cachedApps = null;
+            preloadAppsAsync();
+          }
+        })
+        .setNegativeButton(R.string.cancel, null);
+    if (sp.contains("app_alias_" + item.pkg)) {
+      b.setNeutralButton(R.string.remove_shortcut, (d, w) -> {
+        sp.edit().remove("app_alias_" + item.pkg).apply();
+        String orig = displayAppLabel(item.pkg, String.valueOf(item.info.loadLabel(getPackageManager())));
+        item.label = orig;
+        lbl.setText(orig);
+        cachedApps = null;
+        preloadAppsAsync();
+      });
+    }
+    AlertDialog dlg = b.create();
+    dlg.setOnDismissListener(x -> immersive());
+    dlg.show();
+  }
+
   private String appLabel(String pkg) {
     try {
       PackageManager pm = getPackageManager();
-      return String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
-    } catch (Exception e) { return pkg; }
+      return displayAppLabel(pkg, String.valueOf(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0))));
+    } catch (Exception e) { return displayAppLabel(pkg, pkg); }
   }
 
   private int dp(float v) {

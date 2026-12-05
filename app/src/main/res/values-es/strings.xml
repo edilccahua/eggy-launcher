@@ -50,6 +50,8 @@
   <!-- Cajón de Apps -->
   <string name="choose_shortcut_app">Elegir app para el acceso</string>
   <string name="remove_shortcut">Restablecer</string>
+  <string name="app_rename_title">Renombrar aplicación</string>
+  <string name="app_rename_hint">Nombre personalizado</string>
   <string name="close">Cerrar</string>
 
   <!-- Ajustes -->

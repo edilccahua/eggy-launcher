@@ -50,6 +50,8 @@
   <!-- App Drawer -->
   <string name="choose_shortcut_app">Select App for Dock Slot</string>
   <string name="remove_shortcut">Reset Slot</string>
+  <string name="app_rename_title">Rename App</string>
+  <string name="app_rename_hint">Custom name</string>
   <string name="close">Close</string>
 
   <!-- Settings -->
